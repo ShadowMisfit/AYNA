@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="sr" data-lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-sr="Video & Društvene mreže — AYNA" data-en="Video & Social Media — AYNA">Video & Društvene mreže — AYNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.page-hero { padding-top: 10rem; padding-bottom: clamp(3rem,7vw,5rem); position:relative; overflow:hidden; }
+.page-hero .eyebrow { margin-bottom: 1.6rem; }
+.page-hero h1 { font-size: clamp(2.6rem, 8vw, 6rem); font-weight:900; letter-spacing:-0.04em; line-height:.96; }
+.page-hero .lead { margin-top: 1.8rem; }
+.hero-deco { position:absolute; top:0; right:0; width:50%; height:100%; pointer-events:none; opacity:.06; display:grid; place-items:center; }
+.hero-deco svg { width:80%; }
+
+.two-col { display:grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,5rem); align-items:center; }
+@media(max-width:860px){ .two-col{ grid-template-columns:1fr; } }
+
+.person-visual { aspect-ratio: 4/5; border:1px solid var(--line); background: linear-gradient(160deg,var(--surface-2),var(--black)); position:relative; overflow:hidden; display:grid; place-items:center; }
+.person-visual .big-initial { font-family:var(--font-display); font-weight:900; font-size:clamp(8rem,22vw,16rem); color:var(--line-bright); letter-spacing:-0.05em; line-height:1; }
+.person-visual .role-tag { position:absolute; bottom:1.4rem; left:1.4rem; font-family:var(--font-display); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-bright); padding:.5rem .9rem; }
+.person-visual .frame-corner { position:absolute; width:22px; height:22px; border:1px solid var(--muted); }
+.fc-tl{ top:1.2rem; left:1.2rem; border-right:0; border-bottom:0 } .fc-tr{ top:1.2rem; right:1.2rem; border-left:0; border-bottom:0 }
+.fc-bl{ bottom:1.2rem; left:1.2rem; border-right:0; border-top:0 } .fc-br{ bottom:1.2rem; right:1.2rem; border-left:0; border-top:0 }
+
+.pill-row { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1.8rem; }
+.pill { border:1px solid var(--line-bright); padding:.5rem 1rem; font-family:var(--font-display); font-size:.78rem; letter-spacing:.06em; color:var(--muted); border-radius:100px; }
+
+.section-head { max-width: 60ch; margin-bottom: 3rem; }
+.section-head h2 { margin-top:1.2rem; }
+.section-head p { margin-top:1rem; }
+
+/* video count selector */
+.count-tabs { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.count-tab { border:1px solid var(--line-bright); padding:.9rem 1.4rem; font-family:var(--font-display); font-weight:600; letter-spacing:.04em; color:var(--muted); transition:all .35s var(--ease); }
+.count-tab.active { background:var(--white); color:var(--black); border-color:var(--white); }
+.count-tab:hover:not(.active){ color:var(--white); border-color:var(--white); }
+.count-tab small { display:block; font-weight:400; font-size:.7rem; letter-spacing:.02em; opacity:.7; margin-top:.2rem; }
+</style>
+</head>
+<body>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="AYNA"></a>
+    <nav class="nav-links">
+      <a href="video.html" class="active"><span data-lang-sr>Video &amp; Društvene mreže</span><span data-lang-en>Video &amp; Social</span></a>
+      <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+      <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle"><button data-lang-btn="sr">SR</button><button data-lang-btn="en">EN</button></div>
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a>
+  <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+  <a href="google-ads.html">Google Ads</a>
+  <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+  <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="hero-deco">
+    <svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2"><polygon points="40,25 40,75 75,50"/><circle cx="50" cy="50" r="46"/></svg>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow reveal">01 — <span data-lang-sr>&nbsp;Video &amp; Društvene mreže</span><span data-lang-en style="display:none">&nbsp;Video &amp; Social Media</span></span>
+    <h1 class="reveal reveal-d1">
+      <span data-lang-sr>Sadržaj koji<br>zaustavlja skrol.</span>
+      <span data-lang-en>Content that<br>stops the scroll.</span>
+    </h1>
+    <p class="lead reveal reveal-d2">
+      <span data-lang-sr>Profesionalno snimanje i montaža video sadržaja za Instagram, TikTok, YouTube i vaše kampanje. Od ideje i scenarija do finalnog videa spremnog za objavu.</span>
+      <span data-lang-en>Professional filming and editing of video content for Instagram, TikTok, YouTube and your campaigns. From idea and script to a final, publish-ready video.</span>
+    </p>
+  </div>
+</section>
+
+<!-- MEET LUKA -->
+<section class="pad" style="padding-top:2rem">
+  <div class="wrap two-col">
+    <div class="person-visual reveal">
+      <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+      <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+      <span class="big-initial">L</span>
+      <span class="role-tag" data-lang-sr>Video Producent &amp; Montažer</span>
+      <span class="role-tag" data-lang-en style="display:none">Video Producer &amp; Editor</span>
+    </div>
+    <div>
+      <span class="eyebrow reveal" data-lang-sr>Upoznajte tim</span><span class="eyebrow reveal" data-lang-en style="display:none">Meet the team</span>
+      <h2 class="section-title reveal reveal-d1" style="margin-top:1.2rem">Luka</h2>
+      <p class="body reveal reveal-d2" style="margin-top:1.4rem; font-size:1.05rem">
+        <span data-lang-sr>Luka stoji iza kamere i za montažom. On snima i montira svaki video — od koncepta i kadriranja do zvuka, boje i finalnog reza. Njegov fokus je jasan: sadržaj koji ne samo da izgleda odlično, već i zadržava pažnju i pretvara gledaoce u pratioce i klijente.</span>
+        <span data-lang-en>Luka is the one behind the camera and the edit. He films and edits every video — from concept and framing to sound, color and the final cut. His focus is clear: content that not only looks great, but holds attention and turns viewers into followers and clients.</span>
+      </p>
+      <div class="pill-row reveal reveal-d3">
+        <span class="pill" data-lang-sr>Snimanje</span><span class="pill" data-lang-en style="display:none">Filming</span>
+        <span class="pill" data-lang-sr>Montaža</span><span class="pill" data-lang-en style="display:none">Editing</span>
+        <span class="pill">Reels / TikTok</span>
+        <span class="pill" data-lang-sr>Korekcija boje</span><span class="pill" data-lang-en style="display:none">Color grading</span>
+        <span class="pill" data-lang-sr>Zvuk</span><span class="pill" data-lang-en style="display:none">Sound</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-lang-sr>Paketi</span><span class="eyebrow reveal" data-lang-en style="display:none">Packages</span>
+      <h2 class="section-title reveal reveal-d1" data-lang-sr>Izaberite broj videa</h2>
+      <h2 class="section-title reveal reveal-d1" data-lang-en style="display:none">Choose your video count</h2>
+      <p class="body reveal reveal-d2" data-lang-sr>Mesečni paketi prilagođeni ritmu vašeg brenda. Cene su početne — finalna ponuda zavisi od kompleksnosti i lokacije snimanja.</p>
+      <p class="body reveal reveal-d2" data-lang-en style="display:none">Monthly packages tuned to your brand's rhythm. Prices are starting points — the final quote depends on complexity and shoot location.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="tier" data-lang-sr>Starter</div><div class="tier" data-lang-en style="display:none">Starter</div>
+        <div class="tier-sub" data-lang-sr>4 videa mesečno — za brendove koji tek grade prisustvo.</div>
+        <div class="tier-sub" data-lang-en style="display:none">4 videos per month — for brands starting to build presence.</div>
+        <div class="price">€390<small>/<span data-lang-sr>mes</span><span data-lang-en style="display:none">mo</span></small></div>
+        <div class="price-note" data-lang-sr>4 videa · ~€98 po videu</div>
+        <div class="price-note" data-lang-en style="display:none">4 videos · ~€98 per video</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>1 dan snimanja mesečno</span><span data-lang-en style="display:none">1 shooting day per month</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>4 kratka videa (Reels / TikTok)</span><span data-lang-en style="display:none">4 short videos (Reels / TikTok)</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Montaža, titlovi i muzika</span><span data-lang-en style="display:none">Editing, captions and music</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>1 runda korekcija</span><span data-lang-en style="display:none">1 revision round</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn ghost" data-magnetic><span data-lang-sr>Odaberi</span><span data-lang-en>Select</span></a>
+      </div>
+
+      <div class="price-card featured reveal reveal-d1" data-badge="POPULARNO">
+        <div class="tier" data-lang-sr>Growth</div><div class="tier" data-lang-en style="display:none">Growth</div>
+        <div class="tier-sub" data-lang-sr>8 videa mesečno — konzistentan ritam za rast pratilaca.</div>
+        <div class="tier-sub" data-lang-en style="display:none">8 videos per month — a consistent rhythm to grow your audience.</div>
+        <div class="price">€690<small>/<span data-lang-sr>mes</span><span data-lang-en style="display:none">mo</span></small></div>
+        <div class="price-note" data-lang-sr>8 videa · ~€86 po videu</div>
+        <div class="price-note" data-lang-en style="display:none">8 videos · ~€86 per video</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>2 dana snimanja mesečno</span><span data-lang-en style="display:none">2 shooting days per month</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>8 videa + 2 dodatna storija</span><span data-lang-en style="display:none">8 videos + 2 bonus stories</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Napredna montaža i grafika</span><span data-lang-en style="display:none">Advanced editing and motion graphics</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Korekcija boje i zvuka</span><span data-lang-en style="display:none">Color and sound grading</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>2 runde korekcija</span><span data-lang-en style="display:none">2 revision rounds</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn" data-magnetic><span data-lang-sr>Odaberi</span><span data-lang-en>Select</span></a>
+      </div>
+
+      <div class="price-card reveal reveal-d2">
+        <div class="tier" data-lang-sr>Scale</div><div class="tier" data-lang-en style="display:none">Scale</div>
+        <div class="tier-sub" data-lang-sr>12+ videa mesečno — pun sadržajni motor za aktivne brendove.</div>
+        <div class="tier-sub" data-lang-en style="display:none">12+ videos per month — a full content engine for active brands.</div>
+        <div class="price">€990<small>/<span data-lang-sr>mes</span><span data-lang-en style="display:none">mo</span></small></div>
+        <div class="price-note" data-lang-sr>12 videa · ~€83 po videu</div>
+        <div class="price-note" data-lang-en style="display:none">12 videos · ~€83 per video</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>3 dana snimanja mesečno</span><span data-lang-en style="display:none">3 shooting days per month</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>12 videa + kratke forme &amp; long-form</span><span data-lang-en style="display:none">12 videos + short &amp; long-form</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Sadržajna strategija i plan objava</span><span data-lang-en style="display:none">Content strategy and posting plan</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Prioritetna isporuka</span><span data-lang-en style="display:none">Priority delivery</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Neograničene korekcije</span><span data-lang-en style="display:none">Unlimited revisions</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn ghost" data-magnetic><span data-lang-sr>Odaberi</span><span data-lang-en>Select</span></a>
+      </div>
+    </div>
+
+    <p class="body reveal" style="text-align:center; margin-top:2.5rem; font-size:.9rem">
+      <span data-lang-sr>Potreban jednokratni projekat ili veći obim? </span>
+      <span data-lang-en style="display:none">Need a one-off project or a larger volume? </span>
+      <a href="kontakt.html" style="color:var(--white); text-decoration:underline; text-underline-offset:4px" data-lang-sr>Napravimo ponudu po meri →</a>
+      <a href="kontakt.html" style="color:var(--white); text-decoration:underline; text-underline-offset:4px; display:none" data-lang-en>Let's build a custom quote →</a>
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-lang-sr>Proces</span><span class="eyebrow reveal" data-lang-en style="display:none">Process</span>
+      <h2 class="section-title reveal reveal-d1" data-lang-sr>Od ideje do objave</h2>
+      <h2 class="section-title reveal reveal-d1" data-lang-en style="display:none">From idea to publish</h2>
+    </div>
+    <div>
+      <div class="feat-row reveal"><div class="feat-num">01</div><div><h3 data-lang-sr>Koncept &amp; scenario</h3><h3 data-lang-en style="display:none">Concept &amp; script</h3><p class="body" data-lang-sr>Dogovaramo cilj, ton i format. Luka priprema ideje i plan snimanja usklađen sa vašom porukom.</p><p class="body" data-lang-en style="display:none">We agree on goal, tone and format. Luka prepares ideas and a shoot plan aligned with your message.</p></div></div>
+      <div class="feat-row reveal"><div class="feat-num">02</div><div><h3 data-lang-sr>Snimanje</h3><h3 data-lang-en style="display:none">Filming</h3><p class="body" data-lang-sr>Profesionalna oprema, svetlo i zvuk — na vašoj lokaciji ili u kontrolisanom okruženju.</p><p class="body" data-lang-en style="display:none">Professional gear, lighting and sound — at your location or in a controlled environment.</p></div></div>
+      <div class="feat-row reveal"><div class="feat-num">03</div><div><h3 data-lang-sr>Montaža</h3><h3 data-lang-en style="display:none">Editing</h3><p class="body" data-lang-sr>Rez, titlovi, muzika, grafika i korekcija boje — sve optimizovano za platformu na kojoj se objavljuje.</p><p class="body" data-lang-en style="display:none">Cut, captions, music, graphics and color — all optimized for the platform it publishes on.</p></div></div>
+      <div class="feat-row reveal"><div class="feat-num">04</div><div><h3 data-lang-sr>Isporuka</h3><h3 data-lang-en style="display:none">Delivery</h3><p class="body" data-lang-sr>Finalni videi u pravim formatima, spremni za objavu — na vreme, svaki mesec.</p><p class="body" data-lang-en style="display:none">Final videos in the right formats, ready to publish — on time, every month.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band pad" style="text-align:center; border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2 style="font-size:clamp(2rem,6vw,4.5rem); font-weight:900; letter-spacing:-0.04em; margin-bottom:2rem">
+      <span data-lang-sr>Napravimo vaš prvi video.</span><span data-lang-en>Let's make your first video.</span>
+    </h2>
+    <a href="kontakt.html" class="btn" data-magnetic><span data-lang-sr>Zakaži snimanje</span><span data-lang-en>Book a shoot</span> <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand-mark"><img src="assets/logo.png" alt="AYNA"><span class="name">AYNA</span></div>
+      <p class="body" style="max-width:34ch" data-lang-sr>Gradimo brendove, pokrećemo rast i ostvarujemo rezultate.</p>
+      <p class="body" data-lang-en style="max-width:34ch; display:none">We build brands, drive growth and deliver results.</p></div>
+      <div><h4 data-lang-sr>Usluge</h4><h4 data-lang-en style="display:none">Services</h4>
+        <div class="foot-links"><a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a><a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a><a href="google-ads.html">Google Ads</a><a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a></div></div>
+      <div><h4 data-lang-sr>Agencija</h4><h4 data-lang-en style="display:none">Agency</h4>
+        <div class="foot-links"><a href="index.html#o-nama"><span data-lang-sr>Ko smo mi</span><span data-lang-en>Who we are</span></a><a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a></div></div>
+    </div>
+    <div class="foot-bottom"><p>© 2026 All You Need Agency</p><p data-lang-sr>Napravljeno sa preciznošću.</p><p data-lang-en style="display:none">Crafted with precision.</p></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

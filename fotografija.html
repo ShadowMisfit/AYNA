@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sr" data-lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-sr="Fotografija — AYNA" data-en="Photography — AYNA">Fotografija — AYNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.page-hero { padding-top: 10rem; padding-bottom: clamp(3rem,7vw,5rem); position:relative; overflow:hidden; }
+.page-hero h1 { font-size: clamp(2.6rem, 8vw, 6rem); font-weight:900; letter-spacing:-0.04em; line-height:.96; }
+.page-hero .eyebrow { margin-bottom:1.6rem; } .page-hero .lead { margin-top:1.8rem; }
+.hero-deco { position:absolute; top:0; right:0; width:50%; height:100%; pointer-events:none; opacity:.06; display:grid; place-items:center; } .hero-deco svg{ width:70%; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,6vw,5rem); align-items:center; }
+@media(max-width:860px){ .two-col{ grid-template-columns:1fr; } }
+.person-visual { aspect-ratio:4/5; border:1px solid var(--line); background:linear-gradient(160deg,var(--surface-2),var(--black)); position:relative; overflow:hidden; display:grid; place-items:center; }
+.person-visual .big-initial { font-family:var(--font-display); font-weight:900; font-size:clamp(8rem,22vw,16rem); color:var(--line-bright); letter-spacing:-0.05em; }
+.person-visual .role-tag { position:absolute; bottom:1.4rem; left:1.4rem; font-family:var(--font-display); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-bright); padding:.5rem .9rem; }
+.frame-corner { position:absolute; width:22px; height:22px; border:1px solid var(--muted); }
+.fc-tl{ top:1.2rem; left:1.2rem; border-right:0; border-bottom:0 } .fc-tr{ top:1.2rem; right:1.2rem; border-left:0; border-bottom:0 }
+.fc-bl{ bottom:1.2rem; left:1.2rem; border-right:0; border-top:0 } .fc-br{ bottom:1.2rem; right:1.2rem; border-left:0; border-top:0 }
+.pill-row { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1.8rem; }
+.pill { border:1px solid var(--line-bright); padding:.5rem 1rem; font-family:var(--font-display); font-size:.78rem; letter-spacing:.06em; color:var(--muted); border-radius:100px; }
+.section-head { max-width:60ch; margin-bottom:3rem; } .section-head h2{ margin-top:1.2rem; } .section-head p{ margin-top:1rem; }
+.cta-band { text-align:center; border-block:1px solid var(--line); }
+/* gallery placeholder grid */
+.shot-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+@media(max-width:760px){ .shot-grid{ grid-template-columns:repeat(2,1fr); } }
+.shot { aspect-ratio:1; border:1px solid var(--line); background:linear-gradient(145deg,var(--surface),var(--black)); display:grid; place-items:center; position:relative; overflow:hidden; transition:border-color .5s var(--ease); }
+.shot:hover{ border-color:var(--line-bright); }
+.shot span{ font-family:var(--font-display); font-weight:800; color:var(--line-bright); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; transition:color .5s; }
+.shot:hover span{ color:var(--muted); }
+.shot.tall{ grid-row: span 2; aspect-ratio:auto; }
+</style>
+</head>
+<body>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="assets/logo.png" alt="AYNA"></a>
+    <nav class="nav-links">
+      <a href="video.html"><span data-lang-sr>Video &amp; Društvene mreže</span><span data-lang-en>Video &amp; Social</span></a>
+      <a href="fotografija.html" class="active"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+      <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+    </nav>
+    <div class="nav-right"><div class="lang-toggle"><button data-lang-btn="sr">SR</button><button data-lang-btn="en">EN</button></div>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a>
+  <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+  <a href="google-ads.html">Google Ads</a>
+  <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+  <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+</div>
+
+<section class="page-hero">
+  <div class="hero-deco"><svg viewBox="0 0 100 100" fill="none" stroke="white" stroke-width="2"><rect x="18" y="30" width="64" height="46" rx="4"/><circle cx="50" cy="53" r="14"/><rect x="38" y="22" width="24" height="10" rx="2"/></svg></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">02 — <span data-lang-sr>&nbsp;Fotografija</span><span data-lang-en style="display:none">&nbsp;Photography</span></span>
+    <h1 class="reveal reveal-d1"><span data-lang-sr>Slike koje<br>prodaju priču.</span><span data-lang-en>Images that<br>sell the story.</span></h1>
+    <p class="lead reveal reveal-d2">
+      <span data-lang-sr>Profesionalna fotografija proizvoda, radnog prostora i procesa rada. Vizuali koji vašem brendu daju kredibilitet i čine ga prepoznatljivim na svakom kanalu.</span>
+      <span data-lang-en>Professional photography of products, workspace and work process. Visuals that give your brand credibility and make it recognizable across every channel.</span>
+    </p>
+  </div>
+</section>
+
+<!-- MEET NIKOLA -->
+<section class="pad" style="padding-top:2rem">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow reveal" data-lang-sr>Upoznajte tim</span><span class="eyebrow reveal" data-lang-en style="display:none">Meet the team</span>
+      <h2 class="section-title reveal reveal-d1" style="margin-top:1.2rem">Nikola</h2>
+      <p class="body reveal reveal-d2" style="margin-top:1.4rem; font-size:1.05rem">
+        <span data-lang-sr>Nikola je oko iza objektiva. Fotografiše vaše proizvode, radni prostor i sam proces rada — hvatajući detalje koji grade poverenje i priču koja stoji iza vašeg brenda. Svaki kadar je promišljen: svetlo, kompozicija i postprodukcija usklađeni sa identitetom vašeg brenda.</span>
+        <span data-lang-en>Nikola is the eye behind the lens. He photographs your products, your workspace and the work process itself — capturing the details that build trust and the story behind your brand. Every frame is deliberate: light, composition and post-production aligned with your brand identity.</span>
+      </p>
+      <div class="pill-row reveal reveal-d3">
+        <span class="pill" data-lang-sr>Proizvodi</span><span class="pill" data-lang-en style="display:none">Products</span>
+        <span class="pill" data-lang-sr>Radni prostor</span><span class="pill" data-lang-en style="display:none">Workspace</span>
+        <span class="pill" data-lang-sr>Proces rada</span><span class="pill" data-lang-en style="display:none">Work process</span>
+        <span class="pill" data-lang-sr>Obrada</span><span class="pill" data-lang-en style="display:none">Retouching</span>
+      </div>
+    </div>
+    <div class="person-visual reveal reveal-d1">
+      <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span><span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+      <span class="big-initial">N</span>
+      <span class="role-tag" data-lang-sr>Fotograf</span><span class="role-tag" data-lang-en style="display:none">Photographer</span>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT TYPES -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-lang-sr>Šta snimamo</span><span class="eyebrow reveal" data-lang-en style="display:none">What we shoot</span>
+      <h2 class="section-title reveal reveal-d1" data-lang-sr>Tri fokusa</h2><h2 class="section-title reveal reveal-d1" data-lang-en style="display:none">Three focuses</h2>
+    </div>
+    <div class="shot-grid reveal">
+      <div class="shot tall"><span data-lang-sr>Proizvod</span><span data-lang-en style="display:none">Product</span></div>
+      <div class="shot"><span data-lang-sr>Detalj</span><span data-lang-en style="display:none">Detail</span></div>
+      <div class="shot"><span data-lang-sr>Prostor</span><span data-lang-en style="display:none">Space</span></div>
+      <div class="shot"><span data-lang-sr>Proces</span><span data-lang-en style="display:none">Process</span></div>
+      <div class="shot"><span data-lang-sr>Tim</span><span data-lang-en style="display:none">Team</span></div>
+      <div class="shot"><span data-lang-sr>Ambijent</span><span data-lang-en style="display:none">Ambiance</span></div>
+      <div class="shot"><span data-lang-sr>Lifestyle</span><span data-lang-en style="display:none">Lifestyle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-lang-sr>Paketi</span><span class="eyebrow reveal" data-lang-en style="display:none">Packages</span>
+      <h2 class="section-title reveal reveal-d1" data-lang-sr>Cenovnik fotografije</h2><h2 class="section-title reveal reveal-d1" data-lang-en style="display:none">Photography pricing</h2>
+      <p class="body reveal reveal-d2" data-lang-sr>Cene su početne i zavise od broja proizvoda, lokacije i obima obrade. Za veće kataloge pravimo ponudu po meri.</p>
+      <p class="body reveal reveal-d2" data-lang-en style="display:none">Prices are starting points and depend on the number of products, location and retouching scope. For larger catalogs we build a custom quote.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="tier" data-lang-sr>Mini sesija</div><div class="tier" data-lang-en style="display:none">Mini session</div>
+        <div class="tier-sub" data-lang-sr>Za manji broj proizvoda ili brzo osvežavanje galerije.</div>
+        <div class="tier-sub" data-lang-en style="display:none">For a small number of products or a quick gallery refresh.</div>
+        <div class="price">€150</div>
+        <div class="price-note" data-lang-sr>do 10 obrađenih fotografija</div><div class="price-note" data-lang-en style="display:none">up to 10 edited photos</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Do 2h snimanja</span><span data-lang-en style="display:none">Up to 2h shooting</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>1 lokacija / setup</span><span data-lang-en style="display:none">1 location / setup</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Osnovna obrada</span><span data-lang-en style="display:none">Basic retouching</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Isporuka za 5 dana</span><span data-lang-en style="display:none">5-day delivery</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn ghost" data-magnetic><span data-lang-sr>Odaberi</span><span data-lang-en>Select</span></a>
+      </div>
+
+      <div class="price-card featured reveal reveal-d1" data-badge="POPULARNO">
+        <div class="tier" data-lang-sr>Brend paket</div><div class="tier" data-lang-en style="display:none">Brand package</div>
+        <div class="tier-sub" data-lang-sr>Proizvodi + radni prostor + proces — kompletan set za brend.</div>
+        <div class="tier-sub" data-lang-en style="display:none">Products + workspace + process — a complete set for your brand.</div>
+        <div class="price">€390</div>
+        <div class="price-note" data-lang-sr>do 40 obrađenih fotografija</div><div class="price-note" data-lang-en style="display:none">up to 40 edited photos</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Ceo dan snimanja</span><span data-lang-en style="display:none">Full shooting day</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Proizvodi, prostor i proces rada</span><span data-lang-en style="display:none">Products, space and work process</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Napredna obrada i korekcija boje</span><span data-lang-en style="display:none">Advanced retouching and color grading</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Formati za web i društvene mreže</span><span data-lang-en style="display:none">Web and social-ready formats</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Isporuka za 7 dana</span><span data-lang-en style="display:none">7-day delivery</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn" data-magnetic><span data-lang-sr>Odaberi</span><span data-lang-en>Select</span></a>
+      </div>
+
+      <div class="price-card reveal reveal-d2">
+        <div class="tier" data-lang-sr>Katalog</div><div class="tier" data-lang-en style="display:none">Catalog</div>
+        <div class="tier-sub" data-lang-sr>Za veće asortimane i redovne potrebe — kontinuirana produkcija.</div>
+        <div class="tier-sub" data-lang-en style="display:none">For large assortments and recurring needs — continuous production.</div>
+        <div class="price" data-lang-sr>Po dogovoru</div><div class="price" data-lang-en style="display:none">Custom</div>
+        <div class="price-note" data-lang-sr>od €690 · obim po dogovoru</div><div class="price-note" data-lang-en style="display:none">from €690 · scope on request</div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>50+ proizvoda</span><span data-lang-en style="display:none">50+ products</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Konzistentan stil kroz ceo katalog</span><span data-lang-en style="display:none">Consistent style across the catalog</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Prioritetna isporuka</span><span data-lang-en style="display:none">Priority delivery</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><span data-lang-sr>Mogućnost mesečne saradnje</span><span data-lang-en style="display:none">Optional monthly retainer</span></li>
+        </ul>
+        <a href="kontakt.html" class="btn ghost" data-magnetic><span data-lang-sr>Zatraži ponudu</span><span data-lang-en>Request quote</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band pad" style="text-align:center">
+  <div class="wrap">
+    <h2 style="font-size:clamp(2rem,6vw,4.5rem); font-weight:900; letter-spacing:-0.04em; margin-bottom:2rem">
+      <span data-lang-sr>Prikažimo vaš brend<br>u najboljem svetlu.</span><span data-lang-en>Let's show your brand<br>in its best light.</span>
+    </h2>
+    <a href="kontakt.html" class="btn" data-magnetic><span data-lang-sr>Zakaži sesiju</span><span data-lang-en>Book a session</span> <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand-mark"><img src="assets/logo.png" alt="AYNA"><span class="name">AYNA</span></div>
+      <p class="body" style="max-width:34ch" data-lang-sr>Gradimo brendove, pokrećemo rast i ostvarujemo rezultate.</p>
+      <p class="body" data-lang-en style="max-width:34ch; display:none">We build brands, drive growth and deliver results.</p></div>
+      <div><h4 data-lang-sr>Usluge</h4><h4 data-lang-en style="display:none">Services</h4>
+        <div class="foot-links"><a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a><a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a><a href="google-ads.html">Google Ads</a><a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a></div></div>
+      <div><h4 data-lang-sr>Agencija</h4><h4 data-lang-en style="display:none">Agency</h4>
+        <div class="foot-links"><a href="index.html#o-nama"><span data-lang-sr>Ko smo mi</span><span data-lang-en>Who we are</span></a><a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a></div></div>
+    </div>
+    <div class="foot-bottom"><p>© 2026 All You Need Agency</p><p data-lang-sr>Napravljeno sa preciznošću.</p><p data-lang-en style="display:none">Crafted with precision.</p></div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="sr" data-lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-sr="AYNA — All You Need Agency" data-en="AYNA — All You Need Agency">AYNA — All You Need Agency</title>
+<meta name="description" content="All You Need Agency — kreativnost, strategija i digitalne tehnologije za prepoznatljive brendove.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* ---- Home hero ---- */
+.hero { min-height: 100svh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 6rem; }
+.hero-bg-mark {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+}
+.hero-bg-mark svg { width: min(120vw, 1400px); opacity: .05; }
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 20%, transparent 75%);
+  opacity: .5;
+}
+.hero-inner { position: relative; z-index: 3; width: 100%; }
+.hero h1 { margin: 1.6rem 0 2rem; }
+.hero h1 .stroke { -webkit-text-stroke: 1.5px var(--white); color: transparent; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.hero-meta {
+  position: absolute; bottom: 2.5rem; left: var(--gutter); right: var(--gutter);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  z-index: 3; gap: 1rem; flex-wrap: wrap;
+}
+.hero-meta .scroll-hint { display: flex; align-items: center; gap: .8rem; font-family: var(--font-display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.scroll-hint .line-anim { width: 40px; height: 1px; background: var(--line-bright); position: relative; overflow: hidden; }
+.scroll-hint .line-anim::after { content:''; position:absolute; inset:0; background: var(--white); animation: scrollLine 2.2s var(--ease-in-out) infinite; }
+@keyframes scrollLine { 0%{transform:translateX(-100%)} 50%{transform:translateX(0)} 100%{transform:translateX(100%)} }
+.hero-tag { font-family: var(--font-display); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); max-width: 22ch; text-align: right; }
+
+/* animated line mark */
+.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s var(--ease) forwards; }
+.draw path:nth-child(2){ animation-delay:.3s } .draw path:nth-child(3){ animation-delay:.6s }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* services teaser */
+.svc-list { border-top: 1px solid var(--line); }
+.svc-item {
+  display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 2rem;
+  padding-block: clamp(1.8rem, 4vw, 2.8rem); border-bottom: 1px solid var(--line);
+  position: relative; transition: padding-left .5s var(--ease);
+}
+.svc-item::before { content:''; position:absolute; left:0; top:0; bottom:0; width:0; background: var(--surface); z-index:-1; transition: width .5s var(--ease); }
+.svc-item:hover { padding-left: 1.5rem; }
+.svc-item:hover::before { width: 100%; }
+.svc-num { font-family: var(--font-display); font-weight: 800; color: var(--muted-dim); font-size: 1rem; }
+.svc-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.8rem); letter-spacing: -0.03em; }
+.svc-name .en, .svc-desc .muted { }
+.svc-arrow { width: 54px; height: 54px; border: 1px solid var(--line-bright); border-radius: 50%; display: grid; place-items: center; transition: background .4s, color .4s, transform .4s; flex-shrink: 0; }
+.svc-item:hover .svc-arrow { background: var(--white); color: var(--black); transform: rotate(-45deg); }
+.svc-tags { color: var(--muted); font-size: .82rem; margin-top: .5rem; letter-spacing: .04em; }
+@media(max-width: 720px){ .svc-item{ grid-template-columns: 1fr auto; } .svc-num{ display:none; } }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,5rem); align-items: start; }
+@media(max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+@media(max-width:720px){ .stats-row{ grid-template-columns: repeat(2,1fr); gap: 2.5rem 1rem; } }
+
+.value-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:1.5rem; }
+@media(max-width:860px){ .value-grid{ grid-template-columns:1fr; } }
+.value-card .vc-icon { width:46px; height:46px; margin-bottom:1.4rem; color: var(--white); }
+
+.cta-band { text-align:center; border-block:1px solid var(--line); }
+.cta-band h2 { font-size: clamp(2.4rem, 7vw, 5.5rem); font-weight:900; letter-spacing:-0.04em; margin-bottom:2rem; }
+</style>
+</head>
+<body>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="AYNA">
+    </a>
+    <nav class="nav-links">
+      <a href="video.html"><span data-lang-sr>Video &amp; Društvene mreže</span><span data-lang-en>Video &amp; Social</span></a>
+      <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+      <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button data-lang-btn="sr">SR</button>
+        <button data-lang-btn="en">EN</button>
+      </div>
+      <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a>
+  <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+  <a href="google-ads.html">Google Ads</a>
+  <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+  <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-bg-mark">
+    <svg class="draw" viewBox="0 0 400 240" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 200 L150 40 L210 150"/>
+      <path d="M170 90 L250 200"/>
+      <path d="M250 60 L250 200 L330 200"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="line-reveal reveal"><span class="eyebrow" data-lang-sr>All You Need Agency</span><span class="eyebrow" data-lang-en style="display:none">All You Need Agency</span></div>
+    <h1 class="display">
+      <span data-lang-sr>Gradimo brendove.<br><span class="stroke">Pokrećemo</span> rast.</span>
+      <span data-lang-en>We build brands.<br><span class="stroke">We drive</span> growth.</span>
+    </h1>
+    <p class="lead reveal reveal-d1">
+      <span data-lang-sr>Marketinška agencija koja spaja kreativnost, strategiju i savremene digitalne tehnologije — da izgradimo prepoznatljiv brend, privučemo klijente i ostvarimo dugoročan rast.</span>
+      <span data-lang-en>A marketing agency that fuses creativity, strategy and modern digital technology — to build recognizable brands, attract clients and drive long-term growth.</span>
+    </p>
+    <div class="hero-cta reveal reveal-d2">
+      <a href="kontakt.html" class="btn" data-magnetic><span data-lang-sr>Započni projekat</span><span data-lang-en>Start a project</span> <span class="arrow">→</span></a>
+      <a href="#usluge" class="btn ghost" data-magnetic><span data-lang-sr>Naše usluge</span><span data-lang-en>Our services</span></a>
+    </div>
+  </div>
+  <div class="hero-meta">
+    <div class="scroll-hint"><span class="line-anim"></span><span data-lang-sr>Skroluj</span><span data-lang-en>Scroll</span></div>
+    <p class="hero-tag" data-lang-sr>Video · Foto · Google Ads · Web</p>
+    <p class="hero-tag" data-lang-en style="display:none">Video · Photo · Google Ads · Web</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>KREATIVNOST</span><span>STRATEGIJA</span><span>DIZAJN</span><span>PRODUKCIJA</span><span>RAST</span>
+    <span>KREATIVNOST</span><span>STRATEGIJA</span><span>DIZAJN</span><span>PRODUKCIJA</span><span>RAST</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="pad" id="o-nama">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow reveal" data-lang-sr>Ko smo mi</span><span class="eyebrow reveal" data-lang-en style="display:none">Who we are</span>
+      <h2 class="section-title reveal reveal-d1" style="margin-top:1.4rem">
+        <span data-lang-sr>Više od agencije —<br>vaš dugoročan partner.</span>
+        <span data-lang-en>More than an agency —<br>your long-term partner.</span>
+      </h2>
+    </div>
+    <div>
+      <p class="body reveal" style="font-size:1.08rem; margin-bottom:1.4rem">
+        <span data-lang-sr>Naš tim okuplja stručnjake iz marketinga, dizajna, fotografije, video produkcije, web razvoja i digitalnog oglašavanja. Pružamo kompletna rešenja — od vizuelnog identiteta i sadržaja za društvene mreže, preko profesionalne foto i video produkcije, do modernih web sajtova i digitalnih kampanja.</span>
+        <span data-lang-en>Our team brings together experts in marketing, design, photography, video production, web development and digital advertising. We deliver complete solutions — from visual identity and social content, through professional photo and video production, to modern websites and digital campaigns.</span>
+      </p>
+      <p class="body reveal reveal-d1">
+        <span data-lang-sr>Svakom klijentu pristupamo individualno. Analiziramo poslovanje, razvijamo strategiju prilagođenu ciljevima i kreiramo sadržaj koji privlači pažnju, gradi poverenje i donosi merljive rezultate. Vaš uspeh je naš cilj.</span>
+        <span data-lang-en>We approach every client individually. We analyze the business, develop a strategy tailored to the goals, and create content that captures attention, builds trust and delivers measurable results. Your success is our goal.</span>
+      </p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(3rem,7vw,5.5rem)">
+    <div class="stats-row">
+      <div class="reveal"><div class="stat-num"><span data-count="4">4</span></div><div class="stat-label" data-lang-sr>Stručnjaka</div><div class="stat-label" data-lang-en style="display:none">Specialists</div></div>
+      <div class="reveal reveal-d1"><div class="stat-num"><span data-count="4">4</span></div><div class="stat-label" data-lang-sr>Ključne usluge</div><div class="stat-label" data-lang-en style="display:none">Core services</div></div>
+      <div class="reveal reveal-d2"><div class="stat-num"><span data-count="100" data-suffix="%">100%</span></div><div class="stat-label" data-lang-sr>Individualan pristup</div><div class="stat-label" data-lang-en style="display:none">Tailored approach</div></div>
+      <div class="reveal reveal-d3"><div class="stat-num"><span data-count="360" data-suffix="°">360°</span></div><div class="stat-label" data-lang-sr>Kompletna rešenja</div><div class="stat-label" data-lang-en style="display:none">Full-stack solutions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad" id="usluge" style="padding-top:0">
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:3rem">
+      <div>
+        <span class="eyebrow reveal" data-lang-sr>Šta radimo</span><span class="eyebrow reveal" data-lang-en style="display:none">What we do</span>
+        <h2 class="section-title reveal reveal-d1" style="margin-top:1.2rem" data-lang-sr>Naše usluge</h2>
+        <h2 class="section-title reveal reveal-d1" data-lang-en style="margin-top:1.2rem; display:none">Our services</h2>
+      </div>
+      <p class="body reveal reveal-d2" style="max-width:34ch" data-lang-sr>Četiri discipline, jedan tim. Izaberite tačku ulaska — mi povezujemo ostalo.</p>
+      <p class="body reveal reveal-d2" data-lang-en style="max-width:34ch; display:none">Four disciplines, one team. Pick an entry point — we connect the rest.</p>
+    </div>
+
+    <div class="svc-list">
+      <a href="video.html" class="svc-item reveal">
+        <span class="svc-num">01</span>
+        <div>
+          <div class="svc-name" data-lang-sr>Video &amp; Društvene mreže</div>
+          <div class="svc-name" data-lang-en style="display:none">Video &amp; Social Media</div>
+          <div class="svc-tags" data-lang-sr>Snimanje · Montaža · Reels · Sadržaj</div>
+          <div class="svc-tags" data-lang-en style="display:none">Filming · Editing · Reels · Content</div>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </a>
+      <a href="fotografija.html" class="svc-item reveal">
+        <span class="svc-num">02</span>
+        <div>
+          <div class="svc-name" data-lang-sr>Fotografija</div>
+          <div class="svc-name" data-lang-en style="display:none">Photography</div>
+          <div class="svc-tags" data-lang-sr>Proizvodi · Radni prostor · Proces</div>
+          <div class="svc-tags" data-lang-en style="display:none">Products · Workspace · Process</div>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </a>
+      <a href="google-ads.html" class="svc-item reveal">
+        <span class="svc-num">03</span>
+        <div>
+          <div class="svc-name">Google Ads</div>
+          <div class="svc-tags" data-lang-sr>Kampanje · Optimizacija · Konverzije</div>
+          <div class="svc-tags" data-lang-en style="display:none">Campaigns · Optimization · Conversions</div>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </a>
+      <a href="web.html" class="svc-item reveal">
+        <span class="svc-num">04</span>
+        <div>
+          <div class="svc-name" data-lang-sr>Web Dizajn &amp; Razvoj</div>
+          <div class="svc-name" data-lang-en style="display:none">Web Design &amp; Development</div>
+          <div class="svc-tags" data-lang-sr>Landing · Sajtovi · Web aplikacije</div>
+          <div class="svc-tags" data-lang-en style="display:none">Landing · Websites · Web apps</div>
+        </div>
+        <span class="svc-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-lang-sr>Kako radimo</span><span class="eyebrow reveal" data-lang-en style="display:none">How we work</span>
+    <div class="value-grid" style="margin-top:2.5rem">
+      <div class="card value-card reveal">
+        <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem" data-lang-sr>Strategija pre svega</h3>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem; display:none" data-lang-en>Strategy first</h3>
+        <p class="body" data-lang-sr>Analiziramo vaše poslovanje i razvijamo strategiju prilagođenu jasnim ciljevima — pre nego što nacrtamo prvi piksel.</p>
+        <p class="body" data-lang-en style="display:none">We analyze your business and build a strategy tailored to clear goals — before we draw the first pixel.</p>
+      </div>
+      <div class="card value-card reveal reveal-d1">
+        <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem" data-lang-sr>Transparentna komunikacija</h3>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem; display:none" data-lang-en>Transparent communication</h3>
+        <p class="body" data-lang-sr>Bez skrivenih koraka. Znate šta radimo, zašto to radimo i kakav rezultat možete da očekujete.</p>
+        <p class="body" data-lang-en style="display:none">No hidden steps. You know what we do, why we do it, and what result to expect.</p>
+      </div>
+      <div class="card value-card reveal reveal-d2">
+        <svg class="vc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem" data-lang-sr>Merljivi rezultati</h3>
+        <h3 style="font-size:1.4rem; margin-bottom:.8rem; display:none" data-lang-en>Measurable results</h3>
+        <p class="body" data-lang-sr>Kreativa koja privlači pažnju, gradi poverenje i — što je najvažnije — donosi rezultate koje možete da izmerite.</p>
+        <p class="body" data-lang-en style="display:none">Creative that captures attention, builds trust and — most importantly — delivers results you can measure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band pad">
+  <div class="wrap">
+    <span class="eyebrow center reveal" style="display:inline-flex" data-lang-sr>Spremni?</span>
+    <span class="eyebrow center reveal" style="display:none" data-lang-en>Ready?</span>
+    <h2 class="reveal reveal-d1" style="margin-top:1.6rem">
+      <span data-lang-sr>Vaš uspeh<br>je naš cilj.</span>
+      <span data-lang-en>Your success<br>is our goal.</span>
+    </h2>
+    <a href="kontakt.html" class="btn reveal reveal-d2" data-magnetic><span data-lang-sr>Kontaktirajte nas</span><span data-lang-en>Get in touch</span> <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand-mark"><img src="assets/logo.png" alt="AYNA"><span class="name">AYNA</span></div>
+        <p class="body" style="max-width:34ch" data-lang-sr>Gradimo brendove, pokrećemo rast i ostvarujemo rezultate.</p>
+        <p class="body" data-lang-en style="max-width:34ch; display:none">We build brands, drive growth and deliver results.</p>
+      </div>
+      <div>
+        <h4 data-lang-sr>Usluge</h4><h4 data-lang-en style="display:none">Services</h4>
+        <div class="foot-links">
+          <a href="video.html"><span data-lang-sr>Video &amp; Mreže</span><span data-lang-en>Video &amp; Social</span></a>
+          <a href="fotografija.html"><span data-lang-sr>Fotografija</span><span data-lang-en>Photography</span></a>
+          <a href="google-ads.html">Google Ads</a>
+          <a href="web.html"><span data-lang-sr>Web Dizajn</span><span data-lang-en>Web Design</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-lang-sr>Agencija</h4><h4 data-lang-en style="display:none">Agency</h4>
+        <div class="foot-links">
+          <a href="index.html#o-nama"><span data-lang-sr>Ko smo mi</span><span data-lang-en>Who we are</span></a>
+          <a href="kontakt.html"><span data-lang-sr>Kontakt</span><span data-lang-en>Contact</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 All You Need Agency</p>
+      <p data-lang-sr>Napravljeno sa preciznošću.</p><p data-lang-en style="display:none">Crafted with precision.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
